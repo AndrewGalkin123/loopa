@@ -1,5 +1,6 @@
 import { ArrowUpNarrowWide } from "lucide-react";
 import { defineArrayAlgorithm } from "@/models/array/types";
+import { bubbleSortExercise } from "./exercise";
 import { bubbleSortTasks } from "./tasks";
 import { bubbleSortTrace } from "./trace";
 
@@ -19,6 +20,7 @@ export const bubbleSort = defineArrayAlgorithm({
   },
   trace: bubbleSortTrace,
   tasks: bubbleSortTasks,
+  exercise: bubbleSortExercise,
   // Lines 1, 3, 5 and 8 have no step of their own.
   lineAliases: { 1: 2, 3: 4, 5: 6, 8: 7 },
   counters: [

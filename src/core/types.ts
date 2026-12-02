@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { AlgorithmCardData } from "@/components/AlgorithmCard";
 import type { Locale, Text } from "@/i18n/config";
+import type { Run } from "./runner/types";
 
 /*
  * The contract between the three layers:
@@ -88,6 +89,54 @@ export interface TaskCheck {
   status?: Text;
 }
 
+/**
+ * The mode "Napiš": the student writes the algorithm in JavaScript and the site runs it
+ * on many inputs (src/core/runner). Two layers of checking:
+ *   1. the result — on the first input where it is wrong (or the code fails) the check stops;
+ *   2. properties of this algorithm — the result is right, but is it this algorithm?
+ */
+export interface CodeExercise {
+  /** The function the student writes, e.g. "bubbleSort". */
+  functionName: string;
+  /** Starting code in the editor. */
+  template: Text;
+  /** Inputs from the simplest: the first one that fails is the one shown. */
+  inputs(): ExerciseInputs;
+  /** Layer 1: what is wrong with the result of one run, or undefined when it is right. */
+  verify(args: unknown[], run: Run): Mismatch | undefined;
+  /** Layer 2, in this order. */
+  properties: CodeProperty[];
+}
+
+export interface ExerciseInputs {
+  /** Argument lists for the function. */
+  list: unknown[][];
+  /** The first `exhaustive` of them are all small inputs, so a failing one among them is the smallest. */
+  exhaustive: number;
+  /** What was tried, e.g. "všechna pole délky 0–5 s hodnotami 1–5 a 200 náhodných délky 6–10". */
+  description: Text;
+}
+
+export interface Mismatch {
+  got: unknown;
+  expected: unknown;
+  /** What the mistake probably is, e.g. "funkce vrací seřazenou kopii, a samo zůstalo neseřazené". */
+  hint?: Text;
+}
+
+/** A property of the algorithm checked once all results are right (layer 2). */
+export interface CodeProperty {
+  id: string;
+  /** What the property says, e.g. "Pole se mění jen výměnami sousedních prvků." */
+  text: Text;
+  /** Needs a run where every value remembers its input position (Run.ids) — stability. */
+  tagged?: boolean;
+  /** Inputs on which it is worth checking (all by default). */
+  applies?(args: unknown[]): boolean;
+  /** undefined: holds on this input; { why }: does not; "unknown": cannot tell on this input. */
+  check(args: unknown[], run: Run): { why: Text } | "unknown" | undefined;
+}
+
 /** What the user answered: the clicked ids, or yes / no. */
 export type Reply = string[] | boolean;
 
@@ -150,6 +199,8 @@ export interface AlgorithmDefinition<Input = unknown, S = unknown, E = unknown> 
   keyStates?(steps: Step<S, E>[]): KeyState[];
   /** Tasks "find an input such that …" shown under the player. */
   tasks?: Task<Input, S, E>[];
+  /** The mode "Napiš" (write the algorithm yourself). Without it the algorithm has no such mode. */
+  exercise?: CodeExercise;
 }
 
 /** A data model: how its steps are drawn and how the user changes the input. */

@@ -1,5 +1,6 @@
 import type { Step, Task } from "@/core/types";
 import { mulberry32 } from "@/lib/random";
+import { sortingInputs } from "@/models/array/exercise";
 import { MAX_RANDOM_NODES, maxRandomEdges, MIN_RANDOM_NODES, PRESETS, randomGraph, randomWeightedGraph } from "@/models/graph/presets";
 import type { Graph, GraphEdge, WeightOptions } from "@/models/graph/types";
 import { makeValues, targetInside, targetOutside, type SearchDataset } from "@/models/search/datasets";
@@ -81,4 +82,19 @@ export function solves<I, S, E>(tasks: Task<I, S, E>[], trace: (input: I) => Ste
   const task = tasks.find((t) => t.id === id);
   if (!task) throw new Error(`No task "${id}"`);
   return task.check(input, trace(input)).done;
+}
+
+/**
+ * Independent check of the mode "Napiš": runs the sorting code as plain JavaScript, without the
+ * wrapper of src/core/runner, on the same inputs in the same order and returns the first one
+ * it sorts wrongly. (Plain JavaScript lets a read outside the array pass, so use it only for
+ * mistakes that do not read outside.)
+ */
+export function firstWrongInput(code: string, functionName: string): unknown[] | undefined {
+  const sort = new Function(`${code}\nreturn ${functionName};`)() as (a: number[]) => void;
+  return sortingInputs().list.find(([input]) => {
+    const a = [...(input as number[])];
+    sort(a);
+    return a.join() !== sortedCopy(input as number[]).join();
+  });
 }

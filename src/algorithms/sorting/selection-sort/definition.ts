@@ -1,5 +1,6 @@
 import { Crosshair } from "lucide-react";
 import { defineArrayAlgorithm } from "@/models/array/types";
+import { selectionSortExercise } from "./exercise";
 import { selectionSortTasks } from "./tasks";
 import { selectionSortTrace } from "./trace";
 
@@ -16,6 +17,7 @@ export const selectionSort = defineArrayAlgorithm({
   },
   trace: selectionSortTrace,
   tasks: selectionSortTasks,
+  exercise: selectionSortExercise,
   // Line 1 has no step of its own, 3 and 5 are only the loops.
   lineAliases: { 1: 2, 3: 4, 5: 6 },
   counters: [

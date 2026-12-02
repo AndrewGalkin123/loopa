@@ -2,6 +2,7 @@ import { ArrowDownToLine } from "lucide-react";
 import { defineArrayAlgorithm } from "@/models/array/types";
 import { insertionSortKeyStates } from "./keyStates";
 import { insertionSortQuestions } from "./questions";
+import { insertionSortExercise } from "./exercise";
 import { insertionSortTasks } from "./tasks";
 import { insertionSortTrace } from "./trace";
 
@@ -18,6 +19,7 @@ export const insertionSort = defineArrayAlgorithm({
   },
   trace: insertionSortTrace,
   tasks: insertionSortTasks,
+  exercise: insertionSortExercise,
   questions: insertionSortQuestions,
   keyStates: insertionSortKeyStates,
   // 2 and 4 only prepare the pass, 7 only moves the index j.

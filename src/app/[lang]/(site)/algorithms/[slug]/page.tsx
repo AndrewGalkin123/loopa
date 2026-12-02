@@ -6,6 +6,7 @@ import { ALGORITHMS, findAlgorithm } from "@/algorithms/registry";
 import { AiFab } from "@/components/AiFab";
 import { AlgorithmCard } from "@/components/AlgorithmCard";
 import { AlgorithmSections } from "@/components/algorithm/AlgorithmSections";
+import { CodeExercisePanel } from "@/components/algorithm/CodeExercisePanel";
 import { PlayerLegend } from "@/components/algorithm/Legend";
 import { TaskList } from "@/components/algorithm/TaskList";
 import { Badge } from "@/components/Badge";
@@ -150,6 +151,9 @@ export default async function AlgorithmPage({ params }: Props) {
 
           {/* ───────── TASKS "find an input such that …" ───────── */}
           <TaskList />
+
+          {/* ───────── MODE "NAPIŠ": write the algorithm yourself ───────── */}
+          <CodeExercisePanel />
 
           {/* ───────── TABS + CONTENT ───────── */}
           <AlgorithmSections content={content} locale={locale} linkedToPlayer />
