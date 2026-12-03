@@ -1,6 +1,8 @@
 import type { Localized } from "@/i18n/config";
 import { bfsContent } from "./graphs/bfs/content.cs";
 import { dfsContent } from "./graphs/dfs/content.cs";
+import { euclidContent } from "./number-theory/euclid/content.cs";
+import { euclidContentEn } from "./number-theory/euclid/content.en";
 import type { Slug } from "./registry";
 import { binarySearchContent } from "./search/binary-search/content.cs";
 import { interpolationSearchContent } from "./search/interpolation-search/content.cs";
@@ -40,4 +42,5 @@ export const CONTENT: Record<Slug, Localized<AlgorithmContent>> = {
   dijkstra: { cs: dijkstraContent },
   "bellman-ford": { cs: bellmanFordContent },
   levit: { cs: levitContent },
+  euclid: { cs: euclidContent, en: euclidContentEn },
 };

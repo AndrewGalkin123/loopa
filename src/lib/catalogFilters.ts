@@ -21,7 +21,7 @@ export const CATEGORIES: { id: Category; label: string; groups: string[] }[] = [
   { id: "sorting", label: "Sorting", groups: ["sorting"] },
   { id: "search", label: "Search", groups: ["search"] },
   { id: "graphs", label: "Graphs", groups: ["graph-traversal", "shortest-path"] },
-  { id: "math", label: "Math", groups: ["optimization"] },
+  { id: "math", label: "Math", groups: ["number-theory", "optimization"] },
 ];
 
 export const LEVELS: { id: Level; label: string }[] = [

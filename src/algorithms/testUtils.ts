@@ -3,6 +3,8 @@ import { mulberry32 } from "@/lib/random";
 import { sortingInputs } from "@/models/array/exercise";
 import { MAX_RANDOM_NODES, maxRandomEdges, MIN_RANDOM_NODES, PRESETS, randomGraph, randomWeightedGraph } from "@/models/graph/presets";
 import type { Graph, GraphEdge, WeightOptions } from "@/models/graph/types";
+import { MAX_NUMBER, MIN_NUMBER } from "@/models/pair/datasets";
+import type { PairInput } from "@/models/pair/types";
 import { makeValues, targetInside, targetOutside, type SearchDataset } from "@/models/search/datasets";
 import type { SearchInput } from "@/models/search/types";
 
@@ -75,6 +77,21 @@ export function testWeightedGraphs(options: WeightOptions, count: number, seed =
     return randomWeightedGraph(options, n, m, random);
   };
   return [...options.presets.map((p) => p.graph), ...Array.from({ length: count }, randomOne)];
+}
+
+/** Every pair of numbers the pair model accepts (1–100 × 1–100: 10 000 pairs). */
+export function allPairs(): PairInput[] {
+  const pairs: PairInput[] = [];
+  for (let a = MIN_NUMBER; a <= MAX_NUMBER; a++) for (let b = MIN_NUMBER; b <= MAX_NUMBER; b++) pairs.push({ a, b });
+  return pairs;
+}
+
+/** Edge cases (equal numbers, 1, a < b) plus `count` random pairs, always the same for the same seed. */
+export function testPairs(count: number, seed = 1): PairInput[] {
+  const random = mulberry32(seed);
+  const number = () => MIN_NUMBER + Math.floor(random() * (MAX_NUMBER - MIN_NUMBER + 1));
+  const edges = [{ a: 1, b: 1 }, { a: 100, b: 100 }, { a: 100, b: 1 }, { a: 1, b: 100 }, { a: 89, b: 55 }, { a: 55, b: 89 }];
+  return [...edges, ...Array.from({ length: count }, () => ({ a: number(), b: number() }))];
 }
 
 /** Does the input solve the task of the algorithm? (Unknown task ids fail loudly.) */

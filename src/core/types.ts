@@ -7,7 +7,7 @@ import type { Run } from "./runner/types";
  * The contract between the three layers:
  *
  *   core        — knows only these types; plays steps (src/core/player)
- *   models      — how the data looks: array (bars), graph (nodes & edges), search (src/models)
+ *   models      — how the data looks: array (bars), graph (nodes & edges), search, pair (src/models)
  *   algorithms  — the algorithms themselves, they produce steps (src/algorithms)
  *
  * Dependencies go one way only: algorithms → models → core.
@@ -153,7 +153,7 @@ export interface PredictionView {
 }
 
 /** Data models the player can show. */
-export type ModelId = "array" | "graph" | "search";
+export type ModelId = "array" | "graph" | "search" | "pair";
 
 /**
  * Everything the site needs to know about one algorithm, except the long texts

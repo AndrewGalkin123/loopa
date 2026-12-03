@@ -900,6 +900,92 @@
   fill: var(--color-accent);
 }
 
+/* ───────── Pair model: the rectangle a × b cut into squares (not in the design) ───────── */
+
+.page-algorithm .pair-svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  overflow: visible;
+}
+
+.page-algorithm .pair-outline {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.page-algorithm .pair-square rect,
+.page-algorithm .pair-rest {
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+  transition: fill var(--duration-fast) var(--ease-out);
+}
+
+.page-algorithm .pair-square rect { fill: var(--viz-default); }
+.page-algorithm .pair-square.active rect { fill: var(--viz-active); }
+.page-algorithm .pair-square.sorted rect { fill: var(--viz-sorted); }
+.page-algorithm .pair-rest { fill: var(--viz-compared); }
+
+.page-algorithm .pair-square .side {
+  fill: var(--color-text-subtle);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.page-algorithm .pair-square:is(.active, .sorted) .side {
+  fill: var(--color-bg);
+  font-weight: 600;
+}
+
+/* The rectangle a × b being worked on, with the lengths of its sides below and on the right. */
+.page-algorithm .pair-frame rect {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.page-algorithm .pair-frame .dimension line {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.page-algorithm .pair-frame .label {
+  fill: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  text-anchor: middle;
+  stroke: var(--color-bg);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+/* The table of the divisions a = q · b + r. */
+.page-algorithm .pair-head {
+  fill: var(--color-text-subtle);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+}
+
+.page-algorithm .pair-row {
+  fill: var(--color-text-dim);
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+}
+
+.page-algorithm .pair-row.current { fill: var(--color-text); }
+.page-algorithm .pair-row.current .qb { fill: var(--viz-active); }
+.page-algorithm .pair-row.current .r { fill: var(--viz-compared); }
+
+.page-algorithm .pair-result {
+  fill: var(--viz-sorted);
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .page-algorithm .target-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;

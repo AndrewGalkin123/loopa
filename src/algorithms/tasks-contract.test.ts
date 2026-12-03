@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { ALGORITHMS } from "@/algorithms/registry";
-import { randomArrays, testGraphs, testSearchInputs, testWeightedGraphs } from "@/algorithms/testUtils";
+import { randomArrays, testGraphs, testPairs, testSearchInputs, testWeightedGraphs } from "@/algorithms/testUtils";
 import type { Step } from "@/core/types";
 import { LOCALES, tx } from "@/i18n/config";
 
@@ -14,6 +14,7 @@ const withTasks = ALGORITHMS.filter((definition) => definition.tasks);
 function inputsOf(definition: (typeof withTasks)[number]): unknown[] {
   if (definition.model === "array") return [...randomArrays(40, 41), ...randomArrays(40, 42).map((a) => [...a, 1, 2, 3, 4, 5, 6, 7, 8].slice(0, 8))];
   if (definition.model === "search") return testSearchInputs(40, "requiresSorted" in definition && definition.requiresSorted === true, 43);
+  if (definition.model === "pair") return testPairs(40, 45);
   const graphs = "weighted" in definition && definition.weighted ? testWeightedGraphs(definition.weighted, 30, 44) : testGraphs(30, 44);
   return graphs.map((graph) => ({ graph, start: "A" }));
 }

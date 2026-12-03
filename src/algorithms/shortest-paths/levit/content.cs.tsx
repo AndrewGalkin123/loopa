@@ -1,4 +1,4 @@
-import { TrendingDown } from "lucide-react";
+import { Divide } from "lucide-react";
 import type { AlgorithmContent } from "@/algorithms/types";
 import { IMPLEMENTATIONS, PSEUDOCODE } from "./code";
 
@@ -91,11 +91,11 @@ export const levitContent: AlgorithmContent = {
   ],
   related: ["dijkstra", "bellman-ford"],
   next: {
-    name: "Gradient Descent",
-    group: "optimization",
-    badge: { variant: "optimization", icon: TrendingDown, label: "opt" },
-    complexity: "iterative",
-    level: "advanced",
-    href: "/algorithms",
+    name: "Euclidean Algorithm",
+    group: "number-theory",
+    badge: { variant: "optimization", icon: Divide, label: "gcd" },
+    complexity: "O(log n)",
+    level: "beginner",
+    href: "/algorithms/euclid",
   },
 };
