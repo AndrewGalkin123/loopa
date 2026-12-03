@@ -1,4 +1,4 @@
-import { TrendingDown } from "lucide-react";
+import { Grid3x3 } from "lucide-react";
 import type { AlgorithmContent } from "@/algorithms/types";
 import { ComplexityChart, GROWTH } from "@/components/ComplexityChart";
 import { IMPLEMENTATIONS, PSEUDOCODE } from "./code";
@@ -126,13 +126,13 @@ export const euclidContentEn: AlgorithmContent = {
       ]}
     />
   ),
-  related: ["binary-search", "gradient-descent"],
+  related: ["binary-search", "sieve-of-eratosthenes"],
   next: {
-    name: "Gradient Descent",
-    group: "optimization",
-    badge: { variant: "optimization", icon: TrendingDown, label: "opt" },
-    complexity: "iterative",
-    level: "advanced",
-    href: "/algorithms",
+    name: "Sieve of Eratosthenes",
+    group: "number-theory",
+    badge: { variant: "optimization", icon: Grid3x3, label: "sieve" },
+    complexity: "O(n log log n)",
+    level: "beginner",
+    href: "/algorithms/sieve-of-eratosthenes",
   },
 };

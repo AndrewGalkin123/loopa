@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { ALGORITHMS } from "@/algorithms/registry";
-import { randomArrays, testGraphs, testWeightedGraphs } from "@/algorithms/testUtils";
+import { allGridSizes, randomArrays, testGraphs, testWeightedGraphs } from "@/algorithms/testUtils";
 import type { Step } from "@/core/types";
 import type { ArrayState } from "@/models/array/types";
 import type { GraphState } from "@/models/graph/types";
+import type { GridState } from "@/models/grid/types";
 
 /*
  * Rules every question of the mode Předpověz must follow. A new algorithm with
@@ -16,12 +17,18 @@ function runs(definition: (typeof withQuestions)[number]) {
   if (definition.model === "array") {
     return randomArrays(60, 11).map((input) => ({ steps: definition.trace(input as never) as Step[], ids: input.map((_, i) => String(i)) }));
   }
+  if (definition.model === "grid") {
+    return allGridSizes().map((input) => ({
+      steps: definition.trace(input as never) as Step[],
+      ids: Array.from({ length: input.n }, (_, i) => String(i + 1)),
+    }));
+  }
   const graphs = "weighted" in definition && definition.weighted ? testWeightedGraphs(definition.weighted, 30, 12) : testGraphs(30, 12);
   return graphs.map((graph) => ({ steps: definition.trace({ graph, start: "A" } as never) as Step[], ids: graph.nodes.map((n) => n.id) }));
 }
 
-test("the four algorithms of the research have questions", () => {
-  expect(withQuestions.map((d) => d.slug).sort()).toEqual(["bfs", "dijkstra", "insertion-sort", "quick-sort"]);
+test("the four algorithms of the research have questions (and the sieve of Eratosthenes)", () => {
+  expect(withQuestions.map((d) => d.slug).sort()).toEqual(["bfs", "dijkstra", "insertion-sort", "quick-sort", "sieve-of-eratosthenes"]);
 });
 
 describe.each(withQuestions)("$slug: questions follow the rules", (definition) => {
@@ -52,11 +59,13 @@ describe.each(withQuestions)("$slug: questions follow the rules", (definition) =
     for (const { steps } of runs(definition)) {
       for (const q of definition.questions!(steps as never, "cs")) {
         if (q.answer.kind !== "pick") continue;
-        const state = steps[q.at].state as Partial<ArrayState & GraphState>;
-        // Arrays: the answer is not marked as already sorted; graphs: the vertex is not closed yet.
+        const state = steps[q.at].state as Partial<ArrayState & GraphState & GridState>;
+        // Arrays: the answer is not marked as already sorted; graphs: the vertex is not closed yet;
+        // grids: the number is not crossed out yet.
+        const shown = { array: "sorted", grid: "dimmed" }[definition.model as string] ?? "done";
         for (const id of q.answer.correct) {
-          const mark = definition.model === "array" ? state.marks?.[Number(id)] : state.marks?.[id];
-          expect(mark).not.toBe(definition.model === "array" ? "sorted" : "done");
+          const mark = definition.model === "graph" ? state.marks?.[id] : state.marks?.[Number(id)];
+          expect(mark).not.toBe(shown);
         }
       }
     }

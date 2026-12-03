@@ -986,6 +986,67 @@
   font-weight: 600;
 }
 
+/* ───────── Grid model: the numbers 1 … n, ten in a row (not in the design) ───────── */
+
+.page-algorithm .grid-svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  overflow: visible;
+}
+
+.page-algorithm .grid-cell rect {
+  fill: var(--color-surface-elevated);
+  stroke: var(--color-border);
+  transition: fill var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.page-algorithm .grid-cell .number {
+  fill: var(--color-text);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.page-algorithm .grid-cell.active rect { fill: var(--viz-active); }
+.page-algorithm .grid-cell.compared rect { fill: var(--viz-compared); }
+.page-algorithm .grid-cell.sorted rect { fill: var(--viz-sorted); }
+.page-algorithm .grid-cell:is(.active, .compared, .sorted) .number {
+  fill: var(--color-bg);
+  font-weight: 600;
+}
+
+.page-algorithm .grid-cell.dimmed { opacity: 0.35; }
+
+/* A crossed-out number: struck through, one dot per crossing out. */
+.page-algorithm .grid-cell .strike {
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+}
+
+.page-algorithm .grid-cell:is(.active, .compared) .strike { stroke: var(--color-bg); }
+
+.page-algorithm .grid-cell .dot { fill: var(--viz-compared); }
+.page-algorithm .grid-cell:is(.active, .compared) .dot { fill: var(--color-bg); }
+
+/* Cells as answers of the mode Předpověz. */
+.page-algorithm .grid-cell.pickable { cursor: pointer; }
+.page-algorithm .grid-cell:focus { outline: none; }
+.page-algorithm .grid-cell:is(.pickable:hover, :focus-visible, .pick-chosen) rect {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.page-algorithm .grid-cell.pick-right rect {
+  stroke: var(--color-success);
+  stroke-width: 2.5;
+}
+.page-algorithm .grid-cell.pick-wrong rect {
+  stroke: var(--color-error);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
 .page-algorithm .target-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;

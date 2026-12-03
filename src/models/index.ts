@@ -1,6 +1,7 @@
 import type { Model, ModelId } from "@/core/types";
 import { arrayModel } from "./array";
 import { graphModel } from "./graph";
+import { gridModel } from "./grid";
 import { pairModel } from "./pair";
 import { searchModel } from "./search";
 
@@ -10,4 +11,5 @@ export const MODELS: Record<ModelId, Model> = {
   graph: graphModel,
   search: searchModel,
   pair: pairModel,
+  grid: gridModel,
 };

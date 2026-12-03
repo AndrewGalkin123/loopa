@@ -3,6 +3,8 @@ import { mulberry32 } from "@/lib/random";
 import { sortingInputs } from "@/models/array/exercise";
 import { MAX_RANDOM_NODES, maxRandomEdges, MIN_RANDOM_NODES, PRESETS, randomGraph, randomWeightedGraph } from "@/models/graph/presets";
 import type { Graph, GraphEdge, WeightOptions } from "@/models/graph/types";
+import { MAX_N, MIN_N } from "@/models/grid/datasets";
+import type { GridInput } from "@/models/grid/types";
 import { MAX_NUMBER, MIN_NUMBER } from "@/models/pair/datasets";
 import type { PairInput } from "@/models/pair/types";
 import { makeValues, targetInside, targetOutside, type SearchDataset } from "@/models/search/datasets";
@@ -92,6 +94,11 @@ export function testPairs(count: number, seed = 1): PairInput[] {
   const number = () => MIN_NUMBER + Math.floor(random() * (MAX_NUMBER - MIN_NUMBER + 1));
   const edges = [{ a: 1, b: 1 }, { a: 100, b: 100 }, { a: 100, b: 1 }, { a: 1, b: 100 }, { a: 89, b: 55 }, { a: 55, b: 89 }];
   return [...edges, ...Array.from({ length: count }, () => ({ a: number(), b: number() }))];
+}
+
+/** Every size the grid model accepts (n = 2 … 100). */
+export function allGridSizes(): GridInput[] {
+  return Array.from({ length: MAX_N - MIN_N + 1 }, (_, i) => ({ n: MIN_N + i }));
 }
 
 /** Does the input solve the task of the algorithm? (Unknown task ids fail loudly.) */

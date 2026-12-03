@@ -17,6 +17,8 @@ export const GROWTH = {
   logN: log,
   n: (n: number) => n,
   nLogN: (n: number) => n * log(n),
+  nLogLogN: (n: number) => n * log(log(n)),
+  nSqrtN: (n: number) => n * Math.sqrt(n),
   n2: (n: number) => n * n,
 };
 

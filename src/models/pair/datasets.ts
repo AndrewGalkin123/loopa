@@ -19,8 +19,6 @@ export function gcd(a: number, b: number): number {
   return b === 0 ? a : gcd(b, a % b);
 }
 
-export const inRange = (value: number) => Number.isInteger(value) && value >= MIN_NUMBER && value <= MAX_NUMBER;
-
 const between = (min: number, max: number, random: () => number) => min + Math.floor(random() * (max - min + 1));
 
 /** A pair of the given kind, a > b, neither dividing the other (one division only is a task). `random` can be seeded in tests. */
