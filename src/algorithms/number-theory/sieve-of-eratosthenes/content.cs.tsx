@@ -70,7 +70,6 @@ export const sieveOfEratosthenesContent: AlgorithmContent = {
       prvočísla.
     </>
   ),
-  compareWith: [],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

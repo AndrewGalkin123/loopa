@@ -59,10 +59,6 @@ export const dfsContent: AlgorithmContent = {
       uličce se vrátí o&nbsp;krok zpět. Základ pro hledání cyklů, komponent i&nbsp;<em>topologické řazení</em>.
     </>
   ),
-  compareWith: [
-    { name: "BFS", complexity: "O(V + E)", href: "#" },
-    { name: "Dijkstra", complexity: "O(E log V)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

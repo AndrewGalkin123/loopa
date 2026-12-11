@@ -18,7 +18,6 @@ test.each(translations.map((t) => [`${t.slug} (${t.locale})`, t] as const))("%s 
   expect(other.pseudocode).toBe(cs.pseudocode);
   expect(other.implementations).toBe(cs.implementations);
   expect(other.complexityCases.map((c) => [c.label, c.bigO, c.tone])).toEqual(cs.complexityCases.map((c) => [c.label, c.bigO, c.tone]));
-  expect(other.compareWith).toEqual(cs.compareWith);
   expect(other.related).toEqual(cs.related);
   expect(other.next.href).toBe(cs.next.href);
   expect(other.readMinutes).toBe(cs.readMinutes);

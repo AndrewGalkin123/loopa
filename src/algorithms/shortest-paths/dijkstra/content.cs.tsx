@@ -59,11 +59,6 @@ export const dijkstraContent: AlgorithmContent = {
       něj zlepšuje cesty dál. Funguje jen bez záporných hran.
     </>
   ),
-  compareWith: [
-    { name: "Bellman-Ford", complexity: "O(V · E)", href: "#" },
-    { name: "Levit", complexity: "exp. (worst)", href: "#" },
-    { name: "BFS", complexity: "O(V + E)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

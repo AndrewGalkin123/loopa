@@ -14,11 +14,13 @@ import { Dropdown } from "@/components/Dropdown";
 import { Player } from "@/core/player/Player";
 import { StepStatus } from "@/core/player/StepStatus";
 import { catalogCard } from "@/lib/catalog";
+import { comparableWith, compareHref, resolveSlots } from "@/lib/compare";
 import { hasTranslation, pick } from "@/i18n/config";
 import { Link } from "@/i18n/Link";
 import { getTranslator } from "@/i18n/server";
 import { MODELS } from "@/models";
 import { AlgorithmProvider } from "./AlgorithmProvider";
+import "../../search-model.css";
 import "./algorithm.css";
 
 /*
@@ -50,6 +52,7 @@ export default async function AlgorithmPage({ params }: Props) {
   // The texts in the language of the page, or in Czech until they are translated.
   const texts = CONTENT[definition.slug];
   const content = pick(texts, locale);
+  const partners = comparableWith(definition.slug);
   const model = MODELS[definition.model];
 
   return (
@@ -71,15 +74,11 @@ export default async function AlgorithmPage({ params }: Props) {
             </div>
             <div className="subnav-right">
               <StepStatus />
-              {/* For now only sorting algorithms can be compared. */}
-              {definition.group === "sorting" ? (
-                <Link className="btn btn-secondary btn-sm" href={`/compare?a=${definition.slug}`}>
+              {/* Only sorting and search algorithms can be compared, each within its kind. */}
+              {partners.length > 0 && (
+                <Link className="btn btn-secondary btn-sm" href={compareHref(definition.slug, resolveSlots(definition.slug, undefined).pair[1].slug)}>
                   {t("algo.compare")} <ArrowRight size={13} />
                 </Link>
-              ) : (
-                <button className="btn btn-secondary btn-sm">
-                  {t("algo.compare")} <ChevronDown size={13} />
-                </button>
               )}
             </div>
           </div>
@@ -98,23 +97,25 @@ export default async function AlgorithmPage({ params }: Props) {
                 <span className="sep">/</span>
                 <span className="here">{definition.name.toLowerCase()}</span>
               </div>
-              <Dropdown
-                wrapClassName="compare-wrap"
-                buttonClassName="btn btn-secondary"
-                menuClassName="compare-menu"
-                label={
-                  <>
-                    {t("algo.compare")} <ChevronDown size={14} />
-                  </>
-                }
-              >
-                <div className="head">{t("algo.compareWith")}</div>
-                {content.compareWith.map((item) => (
-                  <Link key={item.name} href={item.href}>
-                    {item.name} <span className="c">{item.complexity}</span>
-                  </Link>
-                ))}
-              </Dropdown>
+              {partners.length > 0 && (
+                <Dropdown
+                  wrapClassName="compare-wrap"
+                  buttonClassName="btn btn-secondary"
+                  menuClassName="compare-menu"
+                  label={
+                    <>
+                      {t("algo.compare")} <ChevronDown size={14} />
+                    </>
+                  }
+                >
+                  <div className="head">{t("algo.compareWith")}</div>
+                  {partners.map((partner) => (
+                    <Link key={partner.slug} href={compareHref(definition.slug, partner.slug)}>
+                      {partner.name} <span className="c">{partner.complexity}</span>
+                    </Link>
+                  ))}
+                </Dropdown>
+              )}
             </div>
 
             {!hasTranslation(texts, locale) && <p className="untranslated">{t("untranslated")}</p>}

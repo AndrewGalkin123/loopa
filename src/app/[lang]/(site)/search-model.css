@@ -1,0 +1,72 @@
+/*
+ * The picture of the search model (not in the design). Shared by the algorithm page
+ * and the compare page, so it lives next to both of them.
+ */
+
+:is(.page-algorithm, .page-compare) .search-svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  overflow: visible;
+}
+
+:is(.page-algorithm, .page-compare) .search-bar rect {
+  fill: var(--viz-default);
+  transition: fill var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+:is(.page-algorithm, .page-compare) .search-bar.compared rect { fill: var(--viz-compared); }
+:is(.page-algorithm, .page-compare) .search-bar.sorted rect { fill: var(--viz-sorted); }
+:is(.page-algorithm, .page-compare) .search-bar.dimmed { opacity: 0.3; }
+
+:is(.page-algorithm, .page-compare) .search-svg .value {
+  fill: var(--color-text-dim);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+:is(.page-algorithm, .page-compare) .search-bar:is(.compared, .sorted) .value {
+  fill: var(--color-text);
+}
+
+:is(.page-algorithm, .page-compare) .search-svg .pointer {
+  fill: var(--color-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+:is(.page-algorithm, .page-compare) .search-svg .target-line {
+  stroke: var(--viz-target);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+:is(.page-algorithm, .page-compare) .search-svg .target-label {
+  fill: var(--viz-target);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  text-anchor: end;
+  stroke: var(--color-bg);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+/* Interpolation: the line through A[lo] and A[hi] and where it meets the wanted value. */
+:is(.page-algorithm, .page-compare) .search-svg .estimate-line {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+:is(.page-algorithm, .page-compare) .search-svg .estimate-drop {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+:is(.page-algorithm, .page-compare) .search-svg .estimate-point {
+  fill: var(--color-accent);
+}

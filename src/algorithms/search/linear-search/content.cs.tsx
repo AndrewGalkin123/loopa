@@ -56,10 +56,6 @@ export const linearSearchContent: AlgorithmContent = {
       z&nbsp;této trojice <em>nepotřebuje</em> seřazená data.
     </>
   ),
-  compareWith: [
-    { name: "Binary Search", complexity: "O(log n)", href: "#" },
-    { name: "Interpolation Search", complexity: "O(log log n)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

@@ -82,7 +82,6 @@ export const euclidContentEn: AlgorithmContent = {
       again is enough, and the remainder shrinks <em>fast</em>.
     </>
   ),
-  compareWith: [],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

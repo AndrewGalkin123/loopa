@@ -62,11 +62,6 @@ export const heapSortContent: AlgorithmContent = {
       bez pomocné paměti — <em>Selection Sort s&nbsp;chytřejším hledáním</em>.
     </>
   ),
-  compareWith: [
-    { name: "Quick Sort", complexity: "O(n log n)", href: "/compare?a=heap-sort&b=quick-sort" },
-    { name: "Merge Sort", complexity: "O(n log n)", href: "/compare?a=heap-sort&b=merge-sort" },
-    { name: "Selection Sort", complexity: "O(n²)", href: "/compare?a=heap-sort&b=selection-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

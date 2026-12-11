@@ -58,10 +58,6 @@ export const bellmanFordContent: AlgorithmContent = {
       cyklus.
     </>
   ),
-  compareWith: [
-    { name: "Dijkstra", complexity: "O(E log V)", href: "#" },
-    { name: "Levit", complexity: "exp. (worst)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

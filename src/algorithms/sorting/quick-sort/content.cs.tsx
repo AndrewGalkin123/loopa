@@ -83,12 +83,6 @@ export const quickSortContent: AlgorithmContent = {
       na&nbsp;rekurzi. V&nbsp;průměru <em>bleskově</em> rychlý — pokud zrovna nemá smůlu na&nbsp;pivot.
     </>
   ),
-  compareWith: [
-    { name: "Bubble Sort", complexity: "O(n²)", href: "/compare?a=quick-sort&b=bubble-sort" },
-    { name: "Merge Sort", complexity: "O(n log n)", href: "/compare?a=quick-sort&b=merge-sort" },
-    { name: "Heap Sort", complexity: "O(n log n)", href: "/compare?a=quick-sort&b=heap-sort" },
-    { name: "Insertion Sort", complexity: "O(n²)", href: "/compare?a=quick-sort&b=insertion-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

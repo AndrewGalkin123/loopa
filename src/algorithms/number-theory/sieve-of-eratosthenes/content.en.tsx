@@ -71,7 +71,6 @@ export const sieveOfEratosthenesContentEn: AlgorithmContent = {
       primes.
     </>
   ),
-  compareWith: [],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

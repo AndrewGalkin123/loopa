@@ -60,12 +60,6 @@ export const selectionSortContent: AlgorithmContent = {
       ale <em>vždy</em> stejně mnoho porovnání.
     </>
   ),
-  compareWith: [
-    { name: "Bubble Sort", complexity: "O(n²)", href: "/compare?a=selection-sort&b=bubble-sort" },
-    { name: "Insertion Sort", complexity: "O(n²)", href: "/compare?a=selection-sort&b=insertion-sort" },
-    { name: "Quick Sort", complexity: "O(n log n)", href: "/compare?a=selection-sort&b=quick-sort" },
-    { name: "Merge Sort", complexity: "O(n log n)", href: "/compare?a=selection-sort&b=merge-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

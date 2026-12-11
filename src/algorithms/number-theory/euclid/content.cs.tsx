@@ -80,7 +80,6 @@ export const euclidContent: AlgorithmContent = {
       a&nbsp;zbytek se zmenšuje <em>rychle</em>.
     </>
   ),
-  compareWith: [],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

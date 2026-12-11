@@ -59,10 +59,6 @@ export const levitContent: AlgorithmContent = {
       na&nbsp;konec. V&nbsp;praxi rychlý, v&nbsp;nejhorším případě ale bez záruky.
     </>
   ),
-  compareWith: [
-    { name: "Dijkstra", complexity: "O(E log V)", href: "#" },
-    { name: "Bellman-Ford", complexity: "O(V · E)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

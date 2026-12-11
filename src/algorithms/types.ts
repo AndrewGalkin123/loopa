@@ -8,7 +8,6 @@ import type { AlgorithmCardData } from "@/components/AlgorithmCard";
 export interface AlgorithmContent {
   readMinutes: number;
   lede: ReactNode;
-  compareWith: { name: string; complexity: string; href: string }[];
   /** Body of the "01 / Popis" section. */
   description: ReactNode;
   pseudocode: ReactNode[];

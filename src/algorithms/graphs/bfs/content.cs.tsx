@@ -60,10 +60,6 @@ export const bfsContent: AlgorithmContent = {
       v&nbsp;neohodnoceném grafu najde <em>nejkratší</em> cesty.
     </>
   ),
-  compareWith: [
-    { name: "DFS", complexity: "O(V + E)", href: "#" },
-    { name: "Dijkstra", complexity: "O(E log V)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

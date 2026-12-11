@@ -79,10 +79,6 @@ export const binarySearchContent: AlgorithmContent = {
       počet kroků.
     </>
   ),
-  compareWith: [
-    { name: "Linear Search", complexity: "O(n)", href: "#" },
-    { name: "Interpolation Search", complexity: "O(log log n)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

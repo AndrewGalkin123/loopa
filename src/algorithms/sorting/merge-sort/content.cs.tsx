@@ -85,12 +85,6 @@ export const mergeSortContent: AlgorithmContent = {
       a&nbsp;<em>stabilní</em> — za&nbsp;cenu pomocné paměti.
     </>
   ),
-  compareWith: [
-    { name: "Quick Sort", complexity: "O(n log n)", href: "/compare?a=merge-sort&b=quick-sort" },
-    { name: "Heap Sort", complexity: "O(n log n)", href: "/compare?a=merge-sort&b=heap-sort" },
-    { name: "Insertion Sort", complexity: "O(n²)", href: "/compare?a=merge-sort&b=insertion-sort" },
-    { name: "Bubble Sort", complexity: "O(n²)", href: "/compare?a=merge-sort&b=bubble-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

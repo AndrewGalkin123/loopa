@@ -60,12 +60,6 @@ export const insertionSortContent: AlgorithmContent = {
       v&nbsp;ruce. Na&nbsp;téměř seřazených datech je <em>skoro lineární</em>.
     </>
   ),
-  compareWith: [
-    { name: "Bubble Sort", complexity: "O(n²)", href: "/compare?a=insertion-sort&b=bubble-sort" },
-    { name: "Selection Sort", complexity: "O(n²)", href: "/compare?a=insertion-sort&b=selection-sort" },
-    { name: "Quick Sort", complexity: "O(n log n)", href: "/compare?a=insertion-sort&b=quick-sort" },
-    { name: "Merge Sort", complexity: "O(n log n)", href: "/compare?a=insertion-sort&b=merge-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

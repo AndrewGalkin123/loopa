@@ -1,17 +1,18 @@
 import { Check } from "lucide-react";
 import { Badge } from "@/components/Badge";
-import { VizBars } from "@/components/VizBars";
 import { Note } from "@/core/player/Note";
 import { useT } from "@/i18n/client";
 import { pad } from "@/lib/demoSteps";
 import type { Comparable } from "@/lib/compare";
-import type { ArrayStep } from "@/models/array/types";
+import type { Step } from "@/core/types";
+import type { CompareKindView } from "./kind";
 
-/** One algorithm in the duo: its name and state, bars, own progress, counters and status line. */
-export function CompareColumn({ side, definition, step, ops, total, seconds, started, waiting }: {
+/** One algorithm in the duo: its name and state, picture, own progress, counters and status line. */
+export function CompareColumn({ view, side, definition, step, ops, total, seconds, started, waiting }: {
+  view: CompareKindView;
   side: "left" | "right";
   definition: Comparable;
-  step: ArrayStep;
+  step: Step;
   ops: number;
   total: number;
   seconds: string;
@@ -46,7 +47,7 @@ export function CompareColumn({ side, definition, step, ops, total, seconds, sta
         </div>
       </div>
       <div className="stage">
-        <VizBars values={step.state.values} classOf={(i) => step.state.marks[i] ?? ""} />
+        <view.Stage step={step} />
       </div>
       <div className="col-progress">
         <div className={`fill ${done ? "done" : "running"}`} style={{ width: `${total > 0 ? (ops / total) * 100 : 100}%` }} />
@@ -67,7 +68,7 @@ export function CompareColumn({ side, definition, step, ops, total, seconds, sta
         <span>
           op <span className={done ? "done-c" : "accent"}>{ops}</span> / {total}
         </span>
-        <span className={done ? "done-c" : undefined}>{done ? (waiting ? t("compare.sortedWaiting") : t("compare.sorted")) : <Note parts={step.note} />}</span>
+        <span className={done ? "done-c" : undefined}>{done ? view.doneText(step, waiting, t) : <Note parts={step.note} />}</span>
       </div>
     </div>
   );

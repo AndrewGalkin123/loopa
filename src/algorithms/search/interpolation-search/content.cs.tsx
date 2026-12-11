@@ -77,10 +77,6 @@ export const interpolationSearchContent: AlgorithmContent = {
       <em>rychlejší</em> než půlení, na&nbsp;nerovnoměrných se může propadnout až k&nbsp;lineárnímu průchodu.
     </>
   ),
-  compareWith: [
-    { name: "Binary Search", complexity: "O(log n)", href: "#" },
-    { name: "Linear Search", complexity: "O(n)", href: "#" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,

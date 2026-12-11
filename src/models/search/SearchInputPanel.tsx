@@ -73,10 +73,10 @@ export function SearchInputPanel() {
         />
         <div className="target-buttons">
           <button className="btn btn-secondary btn-sm" onClick={() => load({ values, target: targetInside(values) }, state.inputKind)}>
-            <Target size={13} /> Z pole
+            <Target size={13} /> {t("input.targetInside")}
           </button>
           <button className="btn btn-secondary btn-sm" onClick={() => load({ values, target: targetOutside(values) }, state.inputKind)}>
-            <Target size={13} /> Mimo pole
+            <Target size={13} /> {t("input.targetOutside")}
           </button>
         </div>
       </div>

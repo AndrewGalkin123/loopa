@@ -78,12 +78,6 @@ export const bubbleSortContent: AlgorithmContent = {
       pochopení, jak třídění vůbec funguje.
     </>
   ),
-  compareWith: [
-    { name: "Quick Sort", complexity: "O(n log n)", href: "/compare?a=bubble-sort&b=quick-sort" },
-    { name: "Merge Sort", complexity: "O(n log n)", href: "/compare?a=bubble-sort&b=merge-sort" },
-    { name: "Selection Sort", complexity: "O(n²)", href: "/compare?a=bubble-sort&b=selection-sort" },
-    { name: "Insertion Sort", complexity: "O(n²)", href: "/compare?a=bubble-sort&b=insertion-sort" },
-  ],
   description,
   pseudocode: PSEUDOCODE,
   implementations: IMPLEMENTATIONS,
