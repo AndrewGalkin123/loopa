@@ -1,5 +1,6 @@
 import { instrument, plain, Tagged } from "./instrument";
-import type { Run, RunError, RunRequest, Runner } from "./types";
+import { recordingConsole } from "./log";
+import type { LogLine, Run, RunError, RunRequest, Runner } from "./types";
 
 /*
  * One call of the student's function on one input. Used inside the Web Worker
@@ -13,7 +14,8 @@ export const LIMIT = 100_000;
 // Strict mode: a forgotten `let` is an error instead of a new global variable.
 const PREFIX = '"use strict";\n';
 
-// console.log of the student would print thousands of lines (one call per input), so it is silenced.
+// While checking, console.log of the student would print thousands of lines (one call per
+// input), so it is silenced. Only the run of the shown input records it (request.log).
 const SILENT_CONSOLE = new Proxy({}, { get: () => () => undefined });
 
 /** Turns the source into a function returning the student's function (or undefined). */
@@ -59,7 +61,11 @@ function describe(error: unknown): string {
   }
 }
 
-export function execute(request: Pick<RunRequest, "code" | "functionName" | "tagged">, args: unknown[]): Run {
+export function execute(
+  request: Pick<RunRequest, "code" | "functionName" | "tagged" | "log">,
+  args: unknown[],
+  onLog?: (line: LogLine) => void,
+): Run {
   const input = Array.isArray(args[0]) ? args[0] : [];
   // A tagged run gets values that remember their position (for the check of stability).
   const target: unknown[] = request.tagged ? input.map((value, id) => new Tagged(Number(value), id)) : [...input];
@@ -84,7 +90,9 @@ export function execute(request: Pick<RunRequest, "code" | "functionName" | "tag
 
   let fn: unknown;
   try {
-    fn = factory(SILENT_CONSOLE);
+    // The printed array shows the values without going through the watch (printing is not an operation).
+    const unwrap = (value: unknown) => (value === watch.proxy ? target : value);
+    fn = factory(request.log && onLog ? recordingConsole(onLog, unwrap) : SILENT_CONSOLE);
   } catch (error) {
     return finish({ kind: "load", message: describe(error), line: codeLine(stackOf(error)) });
   }
@@ -103,8 +111,8 @@ export function execute(request: Pick<RunRequest, "code" | "functionName" | "tag
 }
 
 /** Runs the inputs one after another in this thread (tests; an endless loop would hang it). */
-export const runInline: Runner = async (request, onRun, signal) => {
+export const runInline: Runner = async (request, onRun, signal, onLog) => {
   for (let i = 0; i < request.inputs.length && !signal?.aborted; i++) {
-    if (!onRun(i, execute(request, request.inputs[i]))) return;
+    if (!onRun(i, execute(request, request.inputs[i], onLog))) return;
   }
 };

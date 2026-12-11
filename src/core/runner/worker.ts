@@ -1,5 +1,5 @@
 import { execute } from "./execute";
-import type { Run, RunRequest } from "./types";
+import type { LogLine, Run, RunRequest } from "./types";
 
 /*
  * The Web Worker in which the student's code runs (started by CodeRunner.ts). The page
@@ -7,7 +7,7 @@ import type { Run, RunRequest } from "./types";
  * The worker has no access to the page (no DOM, no localStorage).
  */
 
-export type WorkerMessage = { ready: true } | { index: number; run: Run } | { done: true };
+export type WorkerMessage = { ready: true } | { index: number; run: Run } | { log: LogLine } | { done: true };
 
 const scope = self as unknown as {
   onmessage: ((event: MessageEvent<RunRequest>) => void) | null;
@@ -16,7 +16,9 @@ const scope = self as unknown as {
 
 scope.onmessage = ({ data: request }) => {
   // One message per input, so after a hang the page knows which input it was.
-  request.inputs.forEach((args, index) => scope.postMessage({ index, run: execute(request, args) }));
+  // Printed lines go out at once, so they reach the page even when the code then hangs.
+  const onLog = (line: LogLine) => scope.postMessage({ log: line });
+  request.inputs.forEach((args, index) => scope.postMessage({ index, run: execute(request, args, onLog) }));
   scope.postMessage({ done: true });
 };
 

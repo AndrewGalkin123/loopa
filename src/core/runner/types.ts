@@ -56,11 +56,28 @@ export interface RunRequest {
   inputs: unknown[][];
   /** Replace the numbers of the array by values that remember their input position (for stability). */
   tagged: boolean;
+  /**
+   * Record what the code prints with console.log and send it line by line (onLog of the
+   * Runner). Off while checking: thousands of inputs would print thousands of lines.
+   */
+  log?: boolean;
+}
+
+/** One line the student's code printed; "cut" = the rest was left out (too many lines). */
+export interface LogLine {
+  level: "log" | "warn" | "error" | "cut";
+  text: string;
 }
 
 /**
  * Runs the code on the inputs and reports every run in order. `onRun` returns false
- * to stop early. In the browser the code runs in a Web Worker (src/core/runner/CodeRunner.ts),
- * in tests directly (runInline in execute.ts).
+ * to stop early. With `request.log`, every printed line goes to `onLog` at once, so the
+ * lines before an endless loop are not lost. In the browser the code runs in a Web Worker
+ * (src/core/runner/CodeRunner.ts), in tests directly (runInline in execute.ts).
  */
-export type Runner = (request: RunRequest, onRun: (index: number, run: Run) => boolean, signal?: AbortSignal) => Promise<void>;
+export type Runner = (
+  request: RunRequest,
+  onRun: (index: number, run: Run) => boolean,
+  signal?: AbortSignal,
+  onLog?: (line: LogLine) => void,
+) => Promise<void>;

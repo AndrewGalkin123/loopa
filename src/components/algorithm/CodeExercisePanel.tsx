@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleHelp, Play, RotateCcw, X } from "lucide-react";
+import { Check, CircleHelp, Play, RotateCcw, TriangleAlert, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { EditorControls } from "@/components/code/CodeEditor";
@@ -8,7 +8,9 @@ import { usePlayer } from "@/core/player/PlayerProvider";
 import { checkCode, type Verdict } from "@/core/runner/check";
 import { TIMEOUT_SECONDS, workerRunner } from "@/core/runner/CodeRunner";
 import { formatValue } from "@/core/runner/format";
-import type { RunError } from "@/core/runner/types";
+import { MAX_LINES } from "@/core/runner/log";
+import { printedOutput } from "@/core/runner/output";
+import type { LogLine, RunError } from "@/core/runner/types";
 import { useT } from "@/i18n/client";
 import type { Translator } from "@/i18n/translate";
 
@@ -27,7 +29,11 @@ const CodeEditor = dynamic(() => import("@/components/code/CodeEditor"), {
 type State =
   | { kind: "idle" }
   | { kind: "running"; done: number; total: number }
-  | { kind: "done"; verdict: Verdict; syntaxLine?: number };
+  /**
+   * `output`: what the code printed on the shown input; "loading" while it runs once more.
+   * `random`: the code uses Math.random, so the output may come from another run.
+   */
+  | { kind: "done"; verdict: Verdict; syntaxLine?: number; output?: LogLine[] | "loading"; random?: boolean };
 
 export function CodeExercisePanel() {
   const { definition } = usePlayer();
@@ -60,10 +66,23 @@ export function CodeExercisePanel() {
         if (done % 250 === 0 || done === total) setState({ kind: "running", done, total });
       },
     });
-    busy.current = false;
-    if (!verdict) return;
+    if (!verdict) {
+      busy.current = false;
+      return;
+    }
     const syntaxLine = verdict.kind === "broken" && verdict.error.kind === "syntax" ? editor.current?.errorLine() : undefined;
-    setState({ kind: "done", verdict, syntaxLine });
+    if (verdict.kind !== "fail" && verdict.kind !== "property") {
+      busy.current = false;
+      setState({ kind: "done", verdict, syntaxLine });
+      return;
+    }
+    // The input shown is run once more, now with a console that records.
+    const checked = code.current;
+    const random = checked.includes("Math.random");
+    setState({ kind: "done", verdict, output: "loading", random });
+    const output = await printedOutput(checked, exercise.functionName, verdict.input, workerRunner, leaving.current?.signal);
+    busy.current = false;
+    if (!leaving.current?.signal.aborted) setState({ kind: "done", verdict, output, random });
   };
 
   return (
@@ -105,6 +124,7 @@ export function CodeExercisePanel() {
         {state.kind === "done" && (
           <VerdictView verdict={state.verdict} syntaxLine={state.syntaxLine} functionName={exercise.functionName} />
         )}
+        {state.kind === "done" && state.output && <ConsoleOutput output={state.output} random={state.random ?? false} />}
       </div>
     </section>
   );
@@ -204,6 +224,37 @@ function VerdictView({ verdict, syntaxLine, functionName }: { verdict: Verdict; 
         </div>
       );
   }
+}
+
+/** What the code printed on the shown input (console.log). */
+function ConsoleOutput({ output, random }: { output: LogLine[] | "loading"; random: boolean }) {
+  const { t } = useT();
+  const lines = output === "loading" ? [] : output.filter((line) => line.level !== "cut");
+  const cut = output !== "loading" && output.some((line) => line.level === "cut");
+  return (
+    <div className="exercise-console">
+      <div className="console-head">
+        <span>{t("exercise.console")}</span>
+        {output !== "loading" && lines.length > 0 && <span className="count">{lines.length}{cut ? "+" : ""}</span>}
+      </div>
+      {output === "loading" ? (
+        <p className="verdict-note">{t("exercise.consoleLoading")}</p>
+      ) : lines.length === 0 ? (
+        <p className="verdict-note">{t("exercise.consoleEmpty")}</p>
+      ) : (
+        <pre className="console-lines">
+          {lines.map((line, i) => (
+            <div key={i} className={`console-line ${line.level}`}>
+              {line.level !== "log" && <TriangleAlert size={12} />}
+              {line.text}
+            </div>
+          ))}
+          {cut && <div className="console-line cut">{t("exercise.consoleCut", { n: MAX_LINES })}</div>}
+        </pre>
+      )}
+      {random && output !== "loading" && <p className="verdict-note">{t("exercise.consoleRandom")}</p>}
+    </div>
+  );
 }
 
 function Title({ icon, children }: { icon: ReactNode; children: ReactNode }) {

@@ -13,7 +13,7 @@ const STARTUP_MS = 20_000;
 
 const failedRun = (error: RunError): Run => ({ array: [], returnedSelf: false, returned: undefined, events: [], methods: [], error });
 
-export const workerRunner: Runner = (request, onRun, signal) =>
+export const workerRunner: Runner = (request, onRun, signal, onLog) =>
   new Promise((resolve) => {
     const worker = new Worker(new URL("./worker.ts", import.meta.url));
     let next = 0;
@@ -40,6 +40,7 @@ export const workerRunner: Runner = (request, onRun, signal) =>
     worker.onmessage = ({ data }: MessageEvent<WorkerMessage>) => {
       if (finished) return;
       if ("ready" in data) return watch();
+      if ("log" in data) return onLog?.(data.log);
       if ("done" in data) return finish();
       next = data.index + 1;
       if (!onRun(data.index, data.run)) return finish();
